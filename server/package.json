@@ -1,0 +1,43 @@
+{
+  "name": "ai-shield-server",
+  "version": "1.0.0",
+  "description": "AI Shield - Production-grade scalable backend",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "start:cluster": "node src/cluster.js",
+    "docker:build": "docker build -t ai-shield-server .",
+    "docker:run": "docker run -p 4000:4000 --env-file .env ai-shield-server",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate dev",
+    "prisma:studio": "npx prisma studio",
+    "test": "node --test src/**/*.test.js",
+    "health": "curl http://localhost:4000/health"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.9.0",
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
+    "bcryptjs": "^2.4.3",
+    "bullmq": "^5.30.0",
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.0",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.6.1",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.2",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "rate-limiter-flexible": "^5.0.4",
+    "uuid": "^11.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "prisma": "^6.9.0"
+  }
+}

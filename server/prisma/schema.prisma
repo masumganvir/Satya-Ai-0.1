@@ -1,0 +1,102 @@
+// ─────────────────────────────────────────────────────────────
+// AI Shield — Prisma Schema
+// PostgreSQL database schema for the platform
+// ─────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── User Model ──
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("user") // user | investigator | admin
+  avatar    String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  cases     Case[]
+  analyses  Analysis[]
+  evidence  Evidence[]
+
+  @@map("users")
+  @@index([email])
+  @@index([role])
+}
+
+// ── Case Model ──
+model Case {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @default("")
+  category    String   @default("GENERAL") // DEEPFAKE | HARASSMENT | CYBERBULLYING | IDENTITY_THEFT | GENERAL
+  status      String   @default("OPEN")    // OPEN | IN_PROGRESS | RESOLVED | CLOSED
+  userId      String   @map("user_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  evidence  Evidence[]
+  analyses  Analysis[]
+
+  @@map("cases")
+  @@index([userId])
+  @@index([status])
+  @@index([category])
+}
+
+// ── Evidence Model ──
+model Evidence {
+  id          String   @id @default(uuid())
+  caseId      String   @map("case_id")
+  userId      String   @map("user_id")
+  fileKey     String   @map("file_key")
+  fileUrl     String   @map("file_url")
+  fileName    String   @map("file_name")
+  fileType    String   @map("file_type")
+  fileSize    Int      @map("file_size")
+  description String   @default("")
+  hash        String   @default("") // SHA-256 for chain of custody
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  case User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  caseRef Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@map("evidence")
+  @@index([caseId])
+  @@index([userId])
+}
+
+// ── Analysis Model ──
+model Analysis {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  caseId    String?  @map("case_id")
+  fileKey   String?  @map("file_key")
+  fileUrl   String?  @map("file_url")
+  fileName  String   @map("file_name")
+  fileType  String   @map("file_type")
+  fileSize  Int      @map("file_size")
+  status    String   @default("PENDING") // PENDING | PROCESSING | COMPLETED | FAILED
+  results   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user    User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  caseRef Case? @relation(fields: [caseId], references: [id], onDelete: SetNull)
+
+  @@map("analyses")
+  @@index([userId])
+  @@index([caseId])
+  @@index([status])
+}
