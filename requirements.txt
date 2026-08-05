@@ -1,0 +1,36 @@
+# ==============================================================================
+# SATYA AI - SYSTEM SETUP & DEPENDENCIES
+# ==============================================================================
+#
+# To run this full-stack project on any clean device, you need:
+#
+# 1. Node.js (v18.0.0 or higher) - Javascript runtime environment
+# 2. PostgreSQL (v15.0 or higher) - Database running on port 5432
+# 3. Redis Server (v7.0 or higher) - Caching and queueing service on port 6379
+#
+# ==============================================================================
+# HOW TO RUN THE PROJECT ON A NEW DEVICE:
+# ==============================================================================
+#
+# ON WINDOWS (NATIVE WINDOWS BATCH - NO EXTRA LANGUAGES REQUIRED):
+#   Simply double-click:
+#     run.bat
+#
+#   - This is a native Windows script. It does NOT require Python, Bash, or 
+#     PowerShell execution bypasses. It will run natively in Windows Command Prompt.
+#   - If Node.js, PostgreSQL, or Redis is missing, it will automatically download
+#     and install them using the native Windows Package Manager (winget)!
+#
+# ON MAC / LINUX:
+#   1. Make sure you install Node.js, PostgreSQL, and Redis via homebrew/apt.
+#   2. Start PostgreSQL and Redis local services.
+#   3. Run:
+#     ./run.sh
+#
+# MANUAL STEP-BY-STEP COMMANDS (If you want to do it yourself):
+#   1. Install package dependencies:   npm install && npm install --prefix server
+#   2. Copy env configs:                (Create .env and server/.env files)
+#   3. Generate database client:       npx --prefix server prisma generate
+#   4. Apply DB schema migrations:     npx --prefix server prisma migrate dev
+#   5. Run frontend + backend:         npm run dev:all
+# ==============================================================================

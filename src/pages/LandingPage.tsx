@@ -8,6 +8,7 @@ import {
   ShieldCheck, FileText, Fingerprint, Network, Cpu, Sun, 
   Layers, Info, CheckCircle2, Code, Instagram, PlaySquare, LogIn, LogOut
 } from "lucide-react";
+import NeuralNodeLogo from "@/components/NeuralNodeLogo";
 
 export default function LandingPage() {
   const bgCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -309,8 +310,8 @@ export default function LandingPage() {
         {/* Top Navigation Bar */}
         <header className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-12 h-16 bg-[#131313]/80 backdrop-blur-xl border-b border-[#3a494b] shadow-[0_0_8px_rgba(0,219,231,0.3)]">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded bg-[#1c1b1b] flex items-center justify-center border border-[#e1fdff]/30 shadow-[0_0_10px_rgba(0,219,231,0.2)]">
-              <Shield className="w-4 h-4 text-[#e1fdff]" />
+            <div className="w-10 h-10 rounded-md shadow-[0_0_10px_rgba(0,219,231,0.3)] hover:scale-105 transition-transform hover:drop-shadow-[0_0_10px_rgba(0,242,255,0.9)] flex items-center justify-center">
+              <NeuralNodeLogo size={40} />
             </div>
             <Link to="/" className="font-['Space_Grotesk'] text-xl md:text-[24px] font-semibold tracking-[-0.02em] text-[#e1fdff] uppercase glitch-text">SATYA_AI_SYSTEM_V1.0</Link>
           </div>

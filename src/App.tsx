@@ -12,6 +12,8 @@ import ChatAnalyzer from "./pages/ChatAnalyzer";
 import EvidenceVault from "./pages/EvidenceVault";
 import ComplaintGenerator from "./pages/ComplaintGenerator";
 import ScanResult from "./pages/ScanResult";
+import Documentation from "./pages/Documentation";
+import DocViewer from "./pages/DocViewer";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -36,6 +38,8 @@ const App = () => (
           <Route path="/vault" element={<ProtectedRoute><EvidenceVault /></ProtectedRoute>} />
           <Route path="/complaint" element={<ProtectedRoute><ComplaintGenerator /></ProtectedRoute>} />
           <Route path="/scan-result" element={<ProtectedRoute><ScanResult /></ProtectedRoute>} />
+          <Route path="/documentation" element={<ProtectedRoute><Documentation /></ProtectedRoute>} />
+          <Route path="/documentation/:docId" element={<ProtectedRoute><DocViewer /></ProtectedRoute>} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,8 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, BarChart3, ScanSearch, MessageSquareWarning, Archive, FileText, Menu, X } from "lucide-react";
+import { BarChart3, ScanSearch, MessageSquareWarning, Archive, FileText, Menu, X, BookOpen } from "lucide-react";
 import { useState } from "react";
 import { UserButton } from "@clerk/clerk-react";
+import NeuralNodeLogo from "./NeuralNodeLogo";
 
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: BarChart3 },
@@ -10,6 +11,7 @@ const navItems = [
   { to: "/analyzer", label: "Chat Analyzer", icon: MessageSquareWarning },
   { to: "/vault", label: "Evidence Vault", icon: Archive },
   { to: "/complaint", label: "Complaint", icon: FileText },
+  { to: "/documentation", label: "Documentation", icon: BookOpen },
 ];
 
 export default function AppNavbar() {
@@ -21,8 +23,8 @@ export default function AppNavbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center glow-primary">
-              <Shield className="w-5 h-5 text-primary" />
+            <div className="transition-all group-hover:scale-105 group-hover:drop-shadow-[0_0_8px_rgba(0,242,255,0.8)]">
+              <NeuralNodeLogo size={40} />
             </div>
             <span className="text-lg font-bold text-gradient">Satya AI</span>
           </Link>
